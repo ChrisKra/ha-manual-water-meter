@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "number": {
+      "reading_input": {
+        "default": "mdi:counter"
+      }
+    },
+    "sensor": {
+      "last_reading": {
+        "default": "mdi:water"
+      },
+      "average_daily_usage": {
+        "default": "mdi:water-sync"
+      }
+    }
+  },
+  "services": {
+    "add_reading": {
+      "service": "mdi:water-plus"
+    },
+    "remove_last_reading": {
+      "service": "mdi:undo-variant"
+    }
+  }
+}

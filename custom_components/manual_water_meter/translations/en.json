@@ -1,0 +1,85 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a manually read water meter",
+        "description": "Usage between two readings is spread evenly over every hour in between and written to long-term statistics, so it shows up in the Energy dashboard.",
+        "data": {
+          "name": "Name",
+          "initial_reading": "Current meter reading (optional)"
+        },
+        "data_description": {
+          "initial_reading": "If you fill this in, it is recorded as the first reading, taken now."
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "reading_input": {
+        "name": "Enter reading"
+      }
+    },
+    "sensor": {
+      "last_reading": {
+        "name": "Last reading"
+      },
+      "last_reading_time": {
+        "name": "Last reading time"
+      },
+      "average_daily_usage": {
+        "name": "Average daily usage"
+      }
+    }
+  },
+  "exceptions": {
+    "future_timestamp": {
+      "message": "The reading's time is in the future."
+    },
+    "lower_than_previous": {
+      "message": "{value} m³ is lower than the earlier reading of {other_value} m³ from {other_time}."
+    },
+    "higher_than_next": {
+      "message": "{value} m³ is higher than the later reading of {other_value} m³ from {other_time}."
+    },
+    "no_readings": {
+      "message": "There are no readings to remove."
+    },
+    "entry_not_found": {
+      "message": "No Manual Water Meter with entry ID {entry_id} exists."
+    },
+    "entry_not_loaded": {
+      "message": "{title} is not loaded."
+    }
+  },
+  "services": {
+    "add_reading": {
+      "name": "Add reading",
+      "description": "Records a meter reading and spreads the usage since the previous reading evenly over the hours in between.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Water meter",
+          "description": "The meter the reading belongs to."
+        },
+        "reading": {
+          "name": "Reading",
+          "description": "The value shown on the meter."
+        },
+        "timestamp": {
+          "name": "Taken at",
+          "description": "When you read the meter. Leave empty for now."
+        }
+      }
+    },
+    "remove_last_reading": {
+      "name": "Remove last reading",
+      "description": "Deletes the most recent reading (for example a typo) and rebuilds the meter's statistics.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Water meter",
+          "description": "The meter to remove the reading from."
+        }
+      }
+    }
+  }
+}

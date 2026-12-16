@@ -1,0 +1,85 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Manuell abgelesenen Wasserzähler hinzufügen",
+        "description": "Der Verbrauch zwischen zwei Ablesungen wird gleichmäßig auf alle Stunden dazwischen verteilt und in die Langzeitstatistik geschrieben, damit er im Energie-Dashboard erscheint.",
+        "data": {
+          "name": "Name",
+          "initial_reading": "Aktueller Zählerstand (optional)"
+        },
+        "data_description": {
+          "initial_reading": "Wenn ausgefüllt, wird dieser Wert als erste Ablesung mit dem aktuellen Zeitpunkt gespeichert."
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "reading_input": {
+        "name": "Zählerstand eingeben"
+      }
+    },
+    "sensor": {
+      "last_reading": {
+        "name": "Letzter Zählerstand"
+      },
+      "last_reading_time": {
+        "name": "Letzte Ablesung"
+      },
+      "average_daily_usage": {
+        "name": "Durchschnittlicher Tagesverbrauch"
+      }
+    }
+  },
+  "exceptions": {
+    "future_timestamp": {
+      "message": "Der Zeitpunkt der Ablesung liegt in der Zukunft."
+    },
+    "lower_than_previous": {
+      "message": "{value} m³ ist niedriger als die frühere Ablesung von {other_value} m³ vom {other_time}."
+    },
+    "higher_than_next": {
+      "message": "{value} m³ ist höher als die spätere Ablesung von {other_value} m³ vom {other_time}."
+    },
+    "no_readings": {
+      "message": "Es gibt keine Ablesung zum Entfernen."
+    },
+    "entry_not_found": {
+      "message": "Es gibt keinen Manual Water Meter mit der Eintrags-ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "{title} ist nicht geladen."
+    }
+  },
+  "services": {
+    "add_reading": {
+      "name": "Ablesung hinzufügen",
+      "description": "Speichert einen Zählerstand und verteilt den Verbrauch seit der vorherigen Ablesung gleichmäßig auf die Stunden dazwischen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wasserzähler",
+          "description": "Der Zähler, zu dem die Ablesung gehört."
+        },
+        "reading": {
+          "name": "Zählerstand",
+          "description": "Der am Zähler angezeigte Wert."
+        },
+        "timestamp": {
+          "name": "Abgelesen am",
+          "description": "Wann der Zähler abgelesen wurde. Leer lassen für jetzt."
+        }
+      }
+    },
+    "remove_last_reading": {
+      "name": "Letzte Ablesung entfernen",
+      "description": "Löscht die neueste Ablesung (z. B. bei einem Tippfehler) und baut die Statistik des Zählers neu auf.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wasserzähler",
+          "description": "Der Zähler, dessen letzte Ablesung entfernt wird."
+        }
+      }
+    }
+  }
+}
