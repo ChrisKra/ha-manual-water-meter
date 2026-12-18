@@ -42,8 +42,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ManualWaterMeterConfigEn
         hass.config_entries.async_update_entry(entry, data=data)
 
     entry.runtime_data = meter
+    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
+
+
+async def _async_options_updated(
+    hass: HomeAssistant, entry: ManualWaterMeterConfigEntry
+) -> None:
+    """Recalculate the cost history when the price schedule changes."""
+    await entry.runtime_data.async_set_prices(dict(entry.options))
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ManualWaterMeterConfigEntry) -> bool:

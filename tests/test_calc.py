@@ -94,3 +94,58 @@ def test_long_gap_is_cheap():
     rows = hourly_rows(readings)
     assert len(rows) == 730 * 24 + 1
     assert rows[-1][2] == 200.0
+
+
+# ------------------------------------------------------------------ costs
+
+from custom_components.manual_water_meter.calc import (  # noqa: E402
+    ImportLineError,
+    PricePeriod,
+    cost_rows,
+    parse_readings,
+    price_at,
+)
+
+
+def test_price_at_picks_latest_started_period():
+    periods = [PricePeriod(None, 2.0), PricePeriod(t(10, 0), 3.0)]
+    assert price_at(periods, t(5, 0)).price == 2.0
+    assert price_at(periods, t(10, 0)).price == 3.0
+    assert price_at([PricePeriod(t(10, 0), 3.0)], t(5, 0)) is None
+
+
+def test_cost_rows_multiply_usage_and_add_fee():
+    rows = hourly_rows([Reading(t(1, 0), 100.0), Reading(t(1, 10), 101.0)])  # 0.1 m³/h
+    costs = cost_rows(rows, lambda hour: (4.0, 0.5))
+    assert len(costs) == len(rows)
+    assert costs[0][2] == pytest.approx(0.1 * 4 + 0.5)
+    assert costs[-1][2] == pytest.approx(1.0 * 4 + 0.5 * 11)
+    assert all(state == total for _, state, total in costs)
+
+
+def test_cost_rows_follow_price_changes():
+    rows = hourly_rows([Reading(t(1, 0), 0.0), Reading(t(1, 4), 4.0)])  # 1 m³/h
+    costs = cost_rows(rows, lambda hour: (1.0 if hour < t(1, 2) else 10.0, 0.0))
+    deltas = [round(b[2] - a[2], 6) for a, b in zip([(None, 0, 0)] + costs, costs)]
+    assert deltas == [1.0, 1.0, 10.0, 10.0, 0.0]
+
+
+def test_parse_readings_formats():
+    text = """
+    Datum;Zählerstand
+    # notebook
+    2026-11-30 08:00; 1196.20
+    07.12.2026 09:30;1199,88
+    2026-12-10\t1201.61 m³
+    2026-12-12 07:15 1202.5
+    """
+    parsed = parse_readings(text)
+    assert [v for _, v in parsed] == [1196.20, 1199.88, 1201.61, 1202.5]
+    assert parsed[1][0] == datetime(2026, 12, 7, 9, 30)
+    assert parsed[2][0] == datetime(2026, 12, 10, 0, 0)
+
+
+def test_parse_readings_reports_bad_line():
+    with pytest.raises(ImportLineError) as err:
+        parse_readings("2026-11-30 08:00; 1196.2\n2026-13-01; 12\n")
+    assert err.value.line_no == 2

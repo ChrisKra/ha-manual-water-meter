@@ -81,5 +81,72 @@
         }
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wasserzähler",
+        "description": "Letzte Ablesung: {last}",
+        "menu_options": {
+          "add_reading": "Ablesung hinzufügen",
+          "import_readings": "Mehrere Ablesungen importieren",
+          "remove_last_reading": "Letzte Ablesung entfernen",
+          "price": "Preis und Kosten"
+        }
+      },
+      "add_reading": {
+        "title": "Ablesung hinzufügen",
+        "description": "Letzte Ablesung: {last}",
+        "data": {
+          "reading": "Zählerstand",
+          "taken_at": "Abgelesen am"
+        },
+        "data_description": {
+          "reading": "Der am Zähler angezeigte Wert.",
+          "taken_at": "Wann der Zähler abgelesen wurde. Ablesungen aus der Vergangenheit sind möglich."
+        }
+      },
+      "import_readings": {
+        "title": "Mehrere Ablesungen importieren",
+        "description": "Eine Ablesung pro Zeile einfügen: Datum und Uhrzeit, dann der Zählerstand. Zum Beispiel:\n\n```\n2026-11-30 08:00; 1196.20\n07.12.2026 09:30; 1199,88\n```\n\nTrennen mit Semikolon, Tab oder Leerzeichen. Ohne Uhrzeit gilt Mitternacht. Die Reihenfolge ist egal.",
+        "data": {
+          "readings": "Ablesungen"
+        }
+      },
+      "remove_last_reading": {
+        "title": "Letzte Ablesung entfernen",
+        "description": "Dies löscht {last} und berechnet Verbrauchs- und Kostenverlauf neu."
+      },
+      "price": {
+        "title": "Preis und Kosten",
+        "description": "Die Kosten werden in eine zweite Statistik, **{name} cost**, geschrieben. Diese kannst du in den Energie-Einstellungen bei der Kostenerfassung als Entität mit den Gesamtkosten auswählen.\n\nLass **Gültig ab** leer, damit der Preis für alle Ablesungen gilt, auch frühere. Gib ein Datum an, wenn sich der Preis geändert hat, damit ältere Ablesungen ihren Preis behalten. Leere beide Preise, um keine Kosten mehr zu erfassen.\n\nAktuelle Preise:\n{schedule}",
+        "data": {
+          "price": "Preis pro m³",
+          "monthly_fee": "Monatliche Grundgebühr",
+          "valid_from": "Gültig ab"
+        },
+        "data_description": {
+          "price": "Inklusive Abwassergebühr, wenn sie pro m³ Frischwasser berechnet wird.",
+          "monthly_fee": "Fester Betrag pro Monat, gleichmäßig auf dessen Stunden verteilt.",
+          "valid_from": "Optional. Leer: gilt für den gesamten Verlauf."
+        }
+      }
+    },
+    "error": {
+      "future_timestamp": "Der Zeitpunkt der Ablesung liegt in der Zukunft.",
+      "lower_than_previous": "{value} m³ ist niedriger als die frühere Ablesung von {other_value} m³ vom {other_time}.",
+      "higher_than_next": "{value} m³ ist höher als die spätere Ablesung von {other_value} m³ vom {other_time}.",
+      "import_empty": "Keine Ablesungen gefunden.",
+      "import_line_invalid": "Zeile {line_no} konnte nicht gelesen werden: {line}",
+      "price_required": "Gib einen Preis für den neuen Zeitraum an.",
+      "unknown": "Etwas ist schiefgelaufen."
+    },
+    "abort": {
+      "not_loaded": "Der Zähler ist nicht geladen.",
+      "no_readings": "Es gibt noch keine Ablesungen.",
+      "reading_added": "Die Ablesung wurde gespeichert.",
+      "readings_imported": "{count} Ablesungen wurden importiert.",
+      "reading_removed": "Die letzte Ablesung wurde entfernt."
+    }
   }
 }

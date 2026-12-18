@@ -81,5 +81,72 @@
         }
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Water meter",
+        "description": "Last reading: {last}",
+        "menu_options": {
+          "add_reading": "Add a reading",
+          "import_readings": "Import several readings",
+          "remove_last_reading": "Remove the last reading",
+          "price": "Price and costs"
+        }
+      },
+      "add_reading": {
+        "title": "Add a reading",
+        "description": "Last reading: {last}",
+        "data": {
+          "reading": "Reading",
+          "taken_at": "Read at"
+        },
+        "data_description": {
+          "reading": "The number shown on the meter.",
+          "taken_at": "When you read the meter. Readings from the past are fine."
+        }
+      },
+      "import_readings": {
+        "title": "Import several readings",
+        "description": "Paste one reading per line: date and time, then the reading. For example:\n\n```\n2026-11-30 08:00; 1196.20\n07.12.2026 09:30; 1199,88\n```\n\nSeparate with a semicolon, a tab or a space. Without a time, midnight is used. Readings can be in any order.",
+        "data": {
+          "readings": "Readings"
+        }
+      },
+      "remove_last_reading": {
+        "title": "Remove the last reading",
+        "description": "This deletes {last} and recalculates the usage and cost history."
+      },
+      "price": {
+        "title": "Price and costs",
+        "description": "Costs are written to a second statistic, **{name} cost**, which you can pick in the Energy settings under \"Use an entity tracking the total costs\".\n\nLeave **Valid from** empty to apply the price to all readings, including past ones. Set a date if the price changed, so older readings keep their price. Clear both prices to stop tracking costs.\n\nCurrent prices:\n{schedule}",
+        "data": {
+          "price": "Price per m³",
+          "monthly_fee": "Monthly fee",
+          "valid_from": "Valid from"
+        },
+        "data_description": {
+          "price": "Include the wastewater charge if it is billed per m³ of fresh water.",
+          "monthly_fee": "Fixed charge per month, spread evenly over its hours.",
+          "valid_from": "Optional. Empty: applies to the whole history."
+        }
+      }
+    },
+    "error": {
+      "future_timestamp": "The reading's time is in the future.",
+      "lower_than_previous": "{value} m³ is lower than the earlier reading of {other_value} m³ from {other_time}.",
+      "higher_than_next": "{value} m³ is higher than the later reading of {other_value} m³ from {other_time}.",
+      "import_empty": "No readings found.",
+      "import_line_invalid": "Line {line_no} could not be read: {line}",
+      "price_required": "Enter a price for the new period.",
+      "unknown": "Something went wrong."
+    },
+    "abort": {
+      "not_loaded": "The meter is not loaded.",
+      "no_readings": "There are no readings yet.",
+      "reading_added": "The reading was saved.",
+      "readings_imported": "{count} readings were imported.",
+      "reading_removed": "The last reading was removed."
+    }
   }
 }

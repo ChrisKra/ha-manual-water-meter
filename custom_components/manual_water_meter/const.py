@@ -18,3 +18,11 @@ ATTR_READING: Final = "reading"
 ATTR_TIMESTAMP: Final = "timestamp"
 
 STORAGE_VERSION: Final = 1
+
+CONF_PRICES: Final = "prices"
+CONF_PRICE: Final = "price"
+CONF_MONTHLY_FEE: Final = "monthly_fee"
+CONF_VALID_FROM: Final = "valid_from"
+CONF_READING: Final = "reading"
+CONF_TAKEN_AT: Final = "taken_at"
+CONF_READINGS: Final = "readings"

@@ -10,9 +10,10 @@ A Home Assistant integration for water meters you read by hand. Every now and th
 </p>
 
 - **Quick entry**: type the reading into a number box on any dashboard; it counts as taken now
-- **Past readings**: an action takes a reading with a date and time, in any order, e.g. from a paper log
+- **Past readings**: add one with a date picker, or paste a whole list from a notebook or spreadsheet
 - **Even spread**: usage between two readings is split over every hour in between, partial hours included
 - **Energy dashboard**: shows up as a water source, with backfilled daily and hourly history
+- **Costs**: price per m³ plus a monthly fee, applied to past readings too, with price changes from a given date
 - **Safe**: a reading lower than an earlier one is rejected, and the last reading can be removed again
 - Several meters, setup in the UI, English and German, no YAML required
 - Brings its own icon (shown from Home Assistant 2026.3 on)
@@ -58,7 +59,23 @@ Type the number from the meter into the **Enter reading** box and press Enter. I
 
 <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/error-lower-reading.png" alt="Error for a reading that is lower than the previous one" width="60%">
 
-### Enter a reading from earlier
+### The Configure menu
+
+Everything else lives behind the meter's **Configure** button (the gear icon in **Settings** → **Devices & services** → **Manual Water Meter**):
+
+<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-menu.png" alt="Configure menu" width="60%">
+
+- **Add a reading**: a reading with a date and time picker, for example one you wrote down this morning. The field starts at the last reading, so you usually only change the last digits.
+- **Import several readings**: paste one reading per line. Dates as `2026-11-30 08:00` or `30.11.2026 08:00`; separate with a semicolon, a tab or a space; decimal commas work. Lines can be in any order. If one line is wrong, nothing is imported and the line is shown.
+- **Remove the last reading**: undo a typo.
+- **Price and costs**: see [Costs](#costs).
+
+<p>
+  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-add-reading.png" alt="Add a reading" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-import.png" alt="Import several readings" width="49%">
+</p>
+
+### Enter a reading from a script or automation
 
 Use the `manual_water_meter.add_reading` action (**Settings** → **Tools** → **Actions**, a script or an automation):
 
@@ -74,7 +91,7 @@ You can enter readings in any order; each one is placed between the readings bef
 
 ### Fix a typo
 
-`manual_water_meter.remove_last_reading` deletes the most recent reading and rebuilds the meter's statistics.
+**Configure** → **Remove the last reading**, or the `manual_water_meter.remove_last_reading` action, deletes the most recent reading and rebuilds the meter's statistics.
 
 ### Dashboard card
 
@@ -92,6 +109,25 @@ period: day
 days_to_show: 30
 ```
 
+## Costs
+
+Under **Configure** → **Price and costs**, enter the price per m³ and, if your utility charges one, a fixed monthly fee. In Germany, use the price including the wastewater charge (Abwasser) if it is billed per m³ of fresh water.
+
+<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-price.png" alt="Price and costs" width="60%">
+
+- **No date**: the price applies to all readings, including the ones you entered before you set a price.
+- **With a "Valid from" date**: the price applies from that day on; older readings keep the price they had. Use this when your utility changes its prices.
+- **Both fields empty**: cost tracking is switched off and the cost history is removed.
+
+The costs are written to a second statistic, **&lt;meter&gt; cost**, spread over the hours exactly like the usage. The monthly fee is spread evenly over the hours of each month. To show costs in the Energy dashboard, open your water source in the Energy settings, set **Cost tracking** to **Use an entity tracking the total costs** and pick **&lt;meter&gt; cost**. (Home Assistant's own "current price" and "static price" options only work for normal sensors, which is why they are greyed out.)
+
+<p>
+  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-cost-source.png" alt="Picking the cost statistic" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-costs.png" alt="Energy dashboard with costs" width="49%">
+</p>
+
+Meters set up before costs were added keep working unchanged; nothing is calculated until you set a price.
+
 ## How the usage is spread
 
 | Situation | What gets written |
@@ -108,7 +144,7 @@ Example: 100.000 m³ on Monday 00:00 and 104.800 m³ on Wednesday 00:00 is 4.8 m
   <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-day.png" alt="Energy dashboard, day view" width="49%">
 </p>
 
-The history is stored as an external statistic (`manual_water_meter:<name>_<id>`), because Home Assistant does not let an integration rewrite the recorded history of an ordinary sensor. That statistic is what you pick in the Energy dashboard.
+The history is stored as an external statistic (`manual_water_meter:<name>_<id>`, and `…_cost` for costs), because Home Assistant does not let an integration rewrite the recorded history of an ordinary sensor. That statistic is what you pick in the Energy dashboard.
 
 ## Entities
 
@@ -129,6 +165,8 @@ The history is stored as an external statistic (`manual_water_meter:<name>_<id>`
 | | `reading` | yes | Value on the meter in m³ |
 | | `timestamp` | no | When it was read, local time. Default: now |
 | `manual_water_meter.remove_last_reading` | `config_entry_id` | yes | The meter |
+
+To find a meter's `config_entry_id`, pick the meter in the action's UI mode and switch to YAML mode, or enter `{{ config_entry_id('number.<meter>_enter_reading') }}` under **Settings** → **Tools** → **Template**.
 
 <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/action-add-reading.png" alt="Add reading action in the developer tools" width="60%">
 

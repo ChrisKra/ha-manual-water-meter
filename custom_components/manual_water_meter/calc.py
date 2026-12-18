@@ -6,6 +6,7 @@ This module has no Home Assistant imports so it can be unit tested on its own.
 from __future__ import annotations
 
 from bisect import bisect_left
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
@@ -94,3 +95,121 @@ def hourly_rows(
         rows.append((hour, value, round(value - base, 6)))
         hour = end
     return rows
+
+
+# --------------------------------------------------------------------- costs
+
+
+@dataclass(frozen=True)
+class PricePeriod:
+    """A price valid from ``start`` (``None``: from the very first reading)."""
+
+    start: datetime | None
+    price: float  # per m³
+    monthly_fee: float = 0.0
+
+
+def price_at(periods: list[PricePeriod], when: datetime) -> PricePeriod | None:
+    """Return the period that applies at ``when``, if any."""
+    current = None
+    for period in sorted(periods, key=lambda p: (p.start is not None, p.start)):
+        if period.start is None or period.start <= when:
+            current = period
+    return current
+
+
+def cost_rows(
+    rows: list[tuple[datetime, float, float]],
+    rate: Callable[[datetime], tuple[float, float]],
+) -> list[tuple[datetime, float, float]]:
+    """Turn hourly usage rows into hourly cost rows.
+
+    ``rows`` must be the full output of ``hourly_rows`` (starting at the first
+    reading). ``rate(hour_start)`` returns ``(price_per_m3, fee_for_this_hour)``.
+    Returns ``(start, state, sum)`` with state = sum = cumulative cost.
+    """
+    out: list[tuple[datetime, float, float]] = []
+    prev_usage = 0.0
+    total = 0.0
+    for start, _state, usage_sum in rows:
+        price, fee = rate(start)
+        total += (usage_sum - prev_usage) * price + fee
+        prev_usage = usage_sum
+        rounded = round(total, 4)
+        out.append((start, rounded, rounded))
+    return out
+
+
+# ------------------------------------------------------------- bulk import
+
+_DATE_FORMATS = (
+    "%Y-%m-%d %H:%M:%S",
+    "%Y-%m-%d %H:%M",
+    "%Y-%m-%dT%H:%M:%S",
+    "%Y-%m-%dT%H:%M",
+    "%Y-%m-%d",
+    "%d.%m.%Y %H:%M:%S",
+    "%d.%m.%Y %H:%M",
+    "%d.%m.%Y",
+)
+
+
+class ImportLineError(ValueError):
+    """A pasted line could not be understood."""
+
+    def __init__(self, line_no: int, line: str) -> None:
+        super().__init__(f"line {line_no}: {line}")
+        self.line_no = line_no
+        self.line = line
+
+
+def _parse_date(text: str) -> datetime | None:
+    for fmt in _DATE_FORMATS:
+        try:
+            return datetime.strptime(text, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def _parse_value(text: str) -> float | None:
+    text = text.strip().lower().removesuffix("m³").removesuffix("m3").strip()
+    if "," in text and "." not in text:
+        text = text.replace(",", ".")
+    try:
+        value = float(text)
+    except ValueError:
+        return None
+    return value if value >= 0 else None
+
+
+def parse_readings(text: str) -> list[tuple[datetime, float]]:
+    """Parse pasted lines of ``<date[ time]><separator><reading>``.
+
+    Separators: semicolon, tab, comma or spaces. Dates as 2026-11-30 08:00 or
+    30.11.2026 08:00; a missing time means midnight. Decimal commas are fine.
+    Empty lines, ``#`` comments and lines without digits (headers) are skipped.
+    Returned datetimes are naive (local time).
+    """
+    result: list[tuple[datetime, float]] = []
+    for line_no, raw in enumerate(text.splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#") or not any(c.isdigit() for c in line):
+            continue
+        parsed = None
+        for sep in (";", "\t", ","):
+            if sep in line:
+                date_part, _, value_part = line.rpartition(sep)
+                when, value = _parse_date(date_part.strip()), _parse_value(value_part)
+                if when is not None and value is not None:
+                    parsed = (when, value)
+                    break
+        if parsed is None and " " in line:
+            date_part, _, value_part = line.rpartition(" ")
+            when, value = _parse_date(date_part.strip()), _parse_value(value_part)
+            if when is not None and value is not None:
+                parsed = (when, value)
+        if parsed is None:
+            raise ImportLineError(line_no, line)
+        result.append(parsed)
+    return result
