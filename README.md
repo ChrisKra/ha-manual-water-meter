@@ -1,12 +1,12 @@
-# <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/brand/icon.png" alt="" width="56" align="absmiddle"> Manual Water Meter
+# <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/brand/icon.png" alt="" width="56" align="absmiddle"> Manual Water Meter
 
-[![Validate](https://github.com/ChrisKra/manual-water-meter/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/manual-water-meter/actions/workflows/validate.yml)
+[![Validate](https://github.com/ChrisKra/ha-manual-water-meter/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/ha-manual-water-meter/actions/workflows/validate.yml)
 
 A Home Assistant integration for water meters you read by hand. Every now and then you type in the number on the meter, and the integration spreads the water used since the last reading evenly over every hour in between. It writes the result to Home Assistant's long-term statistics, so the Energy dashboard shows your water use per day and per hour.
 
 <p>
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/dashboard-light.png" alt="Manual Water Meter – light theme" width="49%">
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/dashboard-dark.png" alt="Manual Water Meter – dark theme" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/dashboard-light.png" alt="Manual Water Meter – light theme" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/dashboard-dark.png" alt="Manual Water Meter – dark theme" width="49%">
 </p>
 
 - **Quick entry**: type the reading into a number box on any dashboard; it counts as taken now
@@ -22,12 +22,12 @@ A Home Assistant integration for water meters you read by hand. Every now and th
 
 ### HACS (recommended)
 
-[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ChrisKra&repository=manual-water-meter&category=integration)
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ChrisKra&repository=ha-manual-water-meter&category=integration)
 
 Or add it by hand:
 
 1. Open **HACS** → menu (⋮) → **Custom repositories**
-2. Add `https://github.com/ChrisKra/manual-water-meter` with type **Integration**
+2. Add `https://github.com/ChrisKra/ha-manual-water-meter` with type **Integration**
 3. Download **Manual Water Meter** and restart Home Assistant
 
 ### Manual
@@ -43,13 +43,13 @@ Or add it by hand:
 Go to **Settings** → **Devices & services** → **Add integration** → **Manual Water Meter**. Give the meter a name and, if you like, the current reading. It is saved as the first reading.
 
 <p>
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/setup-search.png" alt="Searching for the integration" width="49%">
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/setup-form.png" alt="Setup dialog" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/setup-search.png" alt="Searching for the integration" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/setup-form.png" alt="Setup dialog" width="49%">
 </p>
 
 To see your water use in the Energy dashboard, open the Energy settings (**Settings** → **Dashboards** → **Energy**), switch to the **Water** tab, click **Add water source** and pick your meter.
 
-<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-water-source.png" alt="The meter set up as water source" width="60%">
+<img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/energy-water-source.png" alt="The meter set up as water source" width="60%">
 
 ## Usage
 
@@ -57,13 +57,13 @@ To see your water use in the Energy dashboard, open the Energy settings (**Setti
 
 Type the number from the meter into the **Enter reading** box and press Enter. If the number is lower than an earlier reading, nothing is saved and you see why:
 
-<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/error-lower-reading.png" alt="Error for a reading that is lower than the previous one" width="60%">
+<img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/error-lower-reading.png" alt="Error for a reading that is lower than the previous one" width="60%">
 
 ### The Configure menu
 
 Everything else lives behind the meter's **Configure** button (the gear icon in **Settings** → **Devices & services** → **Manual Water Meter**):
 
-<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-menu.png" alt="Configure menu" width="60%">
+<img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/configure-menu.png" alt="Configure menu" width="60%">
 
 - **Add a reading**: a reading with a date and time picker, for example one you wrote down this morning. The field starts at the last reading, so you usually only change the last digits.
 - **Import several readings**: paste one reading per line. Dates as `2026-11-30 08:00` or `30.11.2026 08:00`; separate with a semicolon, a tab or a space; decimal commas work. Lines can be in any order. If one line is wrong, nothing is imported and the line is shown.
@@ -71,8 +71,8 @@ Everything else lives behind the meter's **Configure** button (the gear icon in 
 - **Price and costs**: see [Costs](#costs).
 
 <p>
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-add-reading.png" alt="Add a reading" width="49%">
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-import.png" alt="Import several readings" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/configure-add-reading.png" alt="Add a reading" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/configure-import.png" alt="Import several readings" width="49%">
 </p>
 
 ### Enter a reading from a script or automation
@@ -113,7 +113,7 @@ days_to_show: 30
 
 Under **Configure** → **Price and costs**, enter the price per m³ and, if your utility charges one, a fixed monthly fee. In Germany, use the price including the wastewater charge (Abwasser) if it is billed per m³ of fresh water.
 
-<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/configure-price.png" alt="Price and costs" width="60%">
+<img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/configure-price.png" alt="Price and costs" width="60%">
 
 - **No date**: the price applies to all readings, including the ones you entered before you set a price.
 - **With a "Valid from" date**: the price applies from that day on; older readings keep the price they had. Use this when your utility changes its prices.
@@ -122,8 +122,8 @@ Under **Configure** → **Price and costs**, enter the price per m³ and, if you
 The costs are written to a second statistic, **&lt;meter&gt; cost**, spread over the hours exactly like the usage. The monthly fee is spread evenly over the hours of each month. To show costs in the Energy dashboard, open your water source in the Energy settings, set **Cost tracking** to **Use an entity tracking the total costs** and pick **&lt;meter&gt; cost**. (Home Assistant's own "current price" and "static price" options only work for normal sensors, which is why they are greyed out.)
 
 <p>
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-cost-source.png" alt="Picking the cost statistic" width="49%">
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-costs.png" alt="Energy dashboard with costs" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/energy-cost-source.png" alt="Picking the cost statistic" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/energy-costs.png" alt="Energy dashboard with costs" width="49%">
 </p>
 
 Meters set up before costs were added keep working unchanged; nothing is calculated until you set a price.
@@ -140,15 +140,15 @@ Meters set up before costs were added keep working unchanged; nothing is calcula
 Example: 100.000 m³ on Monday 00:00 and 104.800 m³ on Wednesday 00:00 is 4.8 m³ over 48 hours, so each hour gets 0.1 m³ and each day 2.4 m³.
 
 <p>
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-month.png" alt="Energy dashboard, month view" width="49%">
-  <img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/energy-day.png" alt="Energy dashboard, day view" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/energy-month.png" alt="Energy dashboard, month view" width="49%">
+  <img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/energy-day.png" alt="Energy dashboard, day view" width="49%">
 </p>
 
 The history is stored as an external statistic (`manual_water_meter:<name>_<id>`, and `…_cost` for costs), because Home Assistant does not let an integration rewrite the recorded history of an ordinary sensor. That statistic is what you pick in the Energy dashboard.
 
 ## Entities
 
-<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/device.png" alt="Device page" width="60%">
+<img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/device.png" alt="Device page" width="60%">
 
 | Entity | Description |
 | --- | --- |
@@ -168,7 +168,7 @@ The history is stored as an external statistic (`manual_water_meter:<name>_<id>`
 
 To find a meter's `config_entry_id`, pick the meter in the action's UI mode and switch to YAML mode, or enter `{{ config_entry_id('number.<meter>_enter_reading') }}` under **Settings** → **Tools** → **Template**.
 
-<img src="https://raw.githubusercontent.com/ChrisKra/manual-water-meter/main/images/action-add-reading.png" alt="Add reading action in the developer tools" width="60%">
+<img src="https://raw.githubusercontent.com/ChrisKra/ha-manual-water-meter/main/images/action-add-reading.png" alt="Add reading action in the developer tools" width="60%">
 
 ## Removing a meter
 

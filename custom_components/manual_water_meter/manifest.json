@@ -8,10 +8,10 @@
   "dependencies": [
     "recorder"
   ],
-  "documentation": "https://github.com/ChrisKra/manual-water-meter",
+  "documentation": "https://github.com/ChrisKra/ha-manual-water-meter",
   "integration_type": "device",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/ChrisKra/manual-water-meter/issues",
+  "issue_tracker": "https://github.com/ChrisKra/ha-manual-water-meter/issues",
   "requirements": [],
   "version": "0.2.0"
 }
